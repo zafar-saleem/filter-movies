@@ -1,0 +1,86 @@
+.genre_section {
+  --border-color: rgb(210 210 210);
+  --state-color-opacity: 1;
+  --state-color-rgb: 40 40 40;
+  --opacity: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) - 0.5rem);
+  padding: var(--padding);
+
+  .genre_title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .genre_label {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--gap) - 0.5rem);
+    cursor: pointer;
+    user-select: none;
+    padding: calc(var(--padding) - 0.5rem);
+    position: relative;
+    transition: var(--duration) var(--bounce);
+
+    .label_input, svg {
+      display: none;
+      transition: var(--duration) var(--bounce);
+      opacity: var(--opacity);
+      scale: 0;
+    }
+
+    &:hover {
+      --state-color-opacity: 0.4;
+
+      background-color: rgb(var(--state-color-rgb) / var(--state-color-opacity));
+    }
+
+    &:has(:active) {
+      &::before {
+        scale: 0.95;
+      }
+    }
+
+    &::before  {
+      content: "";
+      top: 0;
+      left: 0;
+      width: 1rem;
+      aspect-ratio: 1;
+      border: 1.5px solid var(--border-color);
+      border-radius: 0.25rem;
+      transition: calc(var(--duration) * 2) var(--bounce);
+    }
+
+    svg {
+      position: absolute;
+      left: 9.5px;
+    }
+
+    &:has(.label_input:checked) {
+      --state-color-opacity: 0.6;
+
+      background-color: rgb(var(--state-color-rgb) / var(--state-color-opacity));
+
+      &::before {
+        background-color: var(--state-color-rgb);
+      }
+
+      svg {
+        --opacity: 1;
+        /* opacity: 1; */
+        display: flex;
+        scale: 1;
+
+        @starting-style {
+          --opacity: 0;
+          /* opacity: 0; */
+          scale: 0;
+        }
+      }
+    }
+  }
+}

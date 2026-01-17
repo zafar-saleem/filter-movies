@@ -1,0 +1,56 @@
+.pagination {
+  --direction: 0px;
+
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  grid-column: 1 / 12;
+  padding: var(--padding);
+  margin-bottom: 5rem;
+
+  & button {
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    background: none;
+    border-radius: 10rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--padding) - 0.75rem);
+    transition: var(--duration);
+
+    > svg {
+      transition: var(--duration) var(--bounce);
+      translate: var(--direction) 0;
+    }
+
+    &:hover {
+      background-color: rgb(40 40 40);
+    }
+  }
+
+  .button_prev:hover {
+    > svg {
+      --direction: -4px;
+      animation: --move var(--duration) var(--bounce) infinite;
+    }
+  }
+  
+  .button_next:hover {
+    > svg {
+      --direction: 4px;
+      animation: --move var(--duration) var(--bounce) infinite;
+    }
+  }
+}
+
+@keyframes --move {
+  from {
+    translate: var(--direction) 0;
+  }
+  to {
+    translate: var(--direction) 0;
+  }
+}

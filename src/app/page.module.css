@@ -1,0 +1,14 @@
+.page {
+  margin: auto;
+  max-width: 1432px;
+
+  .main {
+    display: grid;
+    grid-template-columns: auto 1fr;
+  
+    @media all and (max-width: 711px) {
+      display: block;
+      width: 100%;
+    }
+  }
+}

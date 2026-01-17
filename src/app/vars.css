@@ -1,0 +1,14 @@
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  --border-color: rgb(180 180 180);
+  --border-size: 1px;
+  --border-style: solid;
+
+  --padding: 1rem;
+  --gap: 1rem;
+
+  --bounce: cubic-bezier(.47, 1.64, .41, .8);
+  --duration: 0.3s;
+}

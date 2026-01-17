@@ -1,0 +1,6 @@
+.empty_state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100dvh / 2);
+}

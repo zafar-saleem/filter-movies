@@ -1,0 +1,90 @@
+.filter_container {
+  --opacity: 0;
+
+  width: 300px;
+  height: 100dvh;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  transition: var(--duration);
+  padding: var(--padding);
+  translate: 250px;
+
+  &:has(.filter_toggle:checked) {
+    .filter_section {
+      --opacity: 1;
+
+      display: flex;
+      translate: 16rem;
+
+      @starting-style {
+        --opacity: 0;
+      }
+    }
+
+    .button_filter {
+      translate: 16rem;
+      z-index: 1000;
+      right: 0.5rem;
+      top: 1rem;
+
+      > svg {
+        stroke: rgb(240 240 240);
+      }
+    }
+  }
+
+  .button_filter {
+    display: none;
+    cursor: pointer;
+    border: none;
+    background: none;
+    top: 0.75rem;
+    right: 1.25rem;
+    position: fixed;
+    transition: calc(var(--duration) - 3);
+
+    > svg {
+      stroke: rgb(40 40 40);
+    }
+
+    .filter_toggle {
+      display: none;
+    }
+  }
+
+  @media all and (max-width: 711px) {
+    padding: var(--padding);
+    translate: -16.6rem 0;
+    position: fixed;
+    top: 0;
+
+    .button_filter {
+      display: block;
+      padding: calc(var(--padding) - 0.5rem);
+      right: 0rem;
+      
+      svg {
+        stroke: rgb(240 240 240);
+      }
+    }
+  }
+}
+
+.filter_section {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  transition: var(--duration);
+  background-color: rgb(0 0 0);
+  translate: -16.6rem 0;
+
+  @media all and (max-width: 711px) {
+    display: none;
+    opacity: var(--opacity);
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+}
