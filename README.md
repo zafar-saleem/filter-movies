@@ -1,4 +1,4 @@
-**Disclaimer**
+**Disclaimers**
 
 * Due to my hectic schedule last few weeks(including weekends) I needed to request additional time to finish this project.
 * Card component only renders `poster`, `rating` and `Movie Title` as these were the only notable information I was receiving from the backend API.
