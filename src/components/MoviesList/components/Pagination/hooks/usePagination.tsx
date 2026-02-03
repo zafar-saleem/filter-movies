@@ -1,6 +1,6 @@
 import { parseAsInteger, useQueryState } from "nuqs";
 
-export const usePagination = ({ totalPages }) => {
+export const usePagination = ({ totalPages }: { totalPages: number }) => {
   const [page, setPage] = useQueryState('page', parseAsInteger.withDefault(1));
   
   const goToPreviousPage = () => {

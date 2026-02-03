@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import MoviesList from "isite/components/MoviesList";
 import styles from "./page.module.css";
 import Filter from "isite/components/Filter";
@@ -13,8 +14,12 @@ export default function Home() {
     <div className={styles.page}>
       <Header />
       <main className={styles.main}>
-        <Filter />
-        <MoviesList />
+        <Suspense fallback={<div>Loading filters...</div>}>
+          <Filter />
+        </Suspense>
+        <Suspense fallback={<div>Loading movies...</div>}>
+          <MoviesList />
+        </Suspense>
       </main>
     </div>
   );

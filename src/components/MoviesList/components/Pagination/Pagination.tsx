@@ -3,7 +3,7 @@
 import styles from "./styles.module.css";
 import { usePagination } from "./hooks/usePagination";
 
-export const Pagination = ({ totalPages }) => {
+export const Pagination = ({ totalPages }: { totalPages: number }) => {
   const { goToNextPage, goToPreviousPage, page } = usePagination({ totalPages });
   return (
     <div className={styles.pagination}>

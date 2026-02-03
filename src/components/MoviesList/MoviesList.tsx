@@ -7,6 +7,7 @@ import {
   useFetchMoviesList,
 } from "./hooks/useFetchMoviesList";
 import Pagination from "./components/Pagination";
+import { Movie } from "./types";
 
 export const MoviesList = () => {
   const {
@@ -48,7 +49,7 @@ export const MoviesList = () => {
         </div>
         <div className={styles.movies_grid}>
           {
-            data?.data?.data?.map(movie => (
+            data?.data?.data?.map((movie: Movie) => (
               <Card key={movie.id} {...movie}>
                 <Card.CardPoster src={movie.posterUrl} title={movie.title} />
                 <Card.CardFigcaption>
